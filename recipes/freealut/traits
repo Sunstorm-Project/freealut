@@ -1,0 +1,13 @@
+# Package traits — freealut
+# OpenAL utility toolkit for audio file loading and buffer management
+workload_profileable=no
+loop_heavy=no
+threads_self_managed=no
+alias_clean=yes
+alignment_clean=yes
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=no
+vis_beneficial=no
+cross_compile=yes
+expected_outputs=headers,library
