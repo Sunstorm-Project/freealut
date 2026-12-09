@@ -1,20 +1,21 @@
 PKG_CODE="SSToalut"
 VERSION="1.1.0"
-URL="https://github.com/vancegroup/freealut/archive/refs/tags/freealut_1_1_0.tar.gz"
-SHA256=""
+SOURCE_COMMIT="570dea5b77493cc9ce0b84f6a0a2ee31ed0b2c73"
+URL="https://github.com/vancegroup/freealut/archive/${SOURCE_COMMIT}.tar.gz"
+SHA256="1996741897b07b92770c2168684714d652e931e32718b5c864410ff06a4cea05"
 
 build_freealut() {
     banner "Building: freealut ${VERSION}"
     local staging_destination="${STAGING}/freealut"
-    local source_directory="${WORK}/freealut-freealut_1_1_0"
+    local source_directory="${WORK}/freealut-${SOURCE_COMMIT}"
     local build_directory="${WORK}/freealut-build"
     rm -rf "$staging_destination" "${source_directory}" "${build_directory}"
 
     ensure_deps freealut
 
-    download "${URL}" "${SOURCES}/freealut-${VERSION}.tar.gz"
-    verify_sha256 "${SOURCES}/freealut-${VERSION}.tar.gz" "${SHA256}"
-    cd "$WORK" && tar xf "${SOURCES}/freealut-${VERSION}.tar.gz"
+    download "${URL}" "${SOURCES}/freealut-${SOURCE_COMMIT}.tar.gz"
+    verify_sha256 "${SOURCES}/freealut-${SOURCE_COMMIT}.tar.gz" "${SHA256}"
+    cd "$WORK" && tar xf "${SOURCES}/freealut-${SOURCE_COMMIT}.tar.gz"
 
     mkdir -p "${build_directory}"
     cd "${build_directory}"
